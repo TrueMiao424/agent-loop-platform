@@ -1,7 +1,7 @@
 <template>
   <div class="login-container">
     <div class="login-card">
-      <h2 class="login-title">系统登录</h2>
+      <h2 class="login-title" data-testid="login-title">系统登录</h2>
       <form class="login-form" @submit.prevent="handleLogin">
         <div class="form-item">
           <label for="username">用户名</label>
@@ -11,6 +11,7 @@
             type="text"
             placeholder="请输入用户名"
             autocomplete="username"
+            data-testid="username-input"
           />
         </div>
         <div class="form-item">
@@ -21,10 +22,11 @@
             type="password"
             placeholder="请输入密码"
             autocomplete="current-password"
+            data-testid="password-input"
           />
         </div>
-        <p v-if="errorMsg" class="error-msg">{{ errorMsg }}</p>
-        <button type="submit" :disabled="loading">
+        <p v-if="errorMsg" class="error-msg" data-testid="error-msg">{{ errorMsg }}</p>
+        <button type="submit" :disabled="loading" data-testid="login-btn">
           {{ loading ? '登录中...' : '登 录' }}
         </button>
       </form>

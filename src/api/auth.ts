@@ -21,6 +21,9 @@ export interface LoginResult {
 }
 
 export function login(params: LoginParams): Promise<LoginResult> {
+  if (!params.username || !params.password) {
+    return Promise.reject(new Error('用户名和密码不能为空'));
+  }
   return request.post('/auth/login', params);
 }
 
