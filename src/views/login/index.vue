@@ -12,6 +12,7 @@
             placeholder="请输入用户名"
             autocomplete="username"
             required
+            data-testid="username-input"
           />
         </div>
         <div class="form-group">
@@ -23,10 +24,11 @@
             placeholder="请输入密码"
             autocomplete="current-password"
             required
+            data-testid="password-input"
           />
         </div>
-        <p v-if="errorMsg" class="error-msg">{{ errorMsg }}</p>
-        <button type="submit" class="login-btn" :disabled="loading">
+        <p v-if="errorMsg" class="error-msg" data-testid="error-msg">{{ errorMsg }}</p>
+        <button type="submit" class="login-btn" :disabled="loading" data-testid="login-btn">
           {{ loading ? '登录中...' : '登 录' }}
         </button>
       </form>
